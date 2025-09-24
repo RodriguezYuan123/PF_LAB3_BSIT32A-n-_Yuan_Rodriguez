@@ -1,0 +1,74 @@
+﻿@model IEnumerable<GreedIslandApp.Models.Card>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Greed Island Cards</h1>
+
+<p>
+    <a asp-action="Create">Create New Card</a>
+</p>
+<div class="row">
+    @foreach (var card in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card-container">
+                <div class="card-image-container">
+                    <img src="@Url.Content(card.ImageUrl)" class="card-img" alt="@card.Name" />
+                </div>
+                <div class="card-body-custom">
+                    <h5 class="card-title-custom">@card.Name</h5>
+                    <p class="card-rarity-custom">Rarity: @card.Rarity</p>
+                    <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-primary btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@card.Id" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .card-container {
+        border: 4px solid #a38b6d; /* Wood-like border */
+        background-color: #6a8270; /* Greenish card background */
+        color: #fffde0; /* Light gold text */
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        transition: transform 0.2s;
+    }
+
+    .card-container:hover {
+        transform: scale(1.05);
+    }
+
+    .card-image-container {
+        border: 2px solid #e5d8a9; /* Gold border for image */
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+    .card-img {
+        width: 100%;
+        height: auto;
+    }
+
+    .card-body-custom {
+        padding: 5px;
+    }
+
+    .card-title-custom {
+        font-family: 'Times New Roman', Times, serif; /* Fantasy-like font */
+        color: #fff9e6;
+        font-weight: bold;
+    }
+
+    .card-rarity-custom {
+        font-style: italic;
+        color: #e5d8a9;
+    }
+</style>
